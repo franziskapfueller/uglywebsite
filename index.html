@@ -139,7 +139,9 @@ let zuletzt=0;addEventListener('pointermove',e=>{const t=performance.now();if(t-
 $('stopp').addEventListener('click',()=>{const r=root.classList.toggle('ruhe');$('stopp').setAttribute('aria-pressed',r);$('stopp').textContent=r?'Wieder wackeln':'Notaus'});
 // Ton: alles live erzeugt, keine Audiodateien
 let ac,aus,rausch,an=false,schritt=0,naechst=0;
-const wach=()=>{if(!ac){ac=new AudioContext();const k=ac.createDynamicsCompressor();aus=ac.createGain();aus.gain.value=root.classList.contains('ruhe')?0:.5;aus.connect(k);k.connect(ac.destination);
+// iPhone: als Medienton melden, sonst schaltet der Stummschalter alles ab
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+const wach=()=>{if(!ac){ac=new AudioContext();const k=ac.createDynamicsCompressor();aus=ac.createGain();aus.gain.value=root.classList.contains('ruhe')?0:.8;aus.connect(k);k.connect(ac.destination);
  rausch=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=rausch.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!=='running'&&!document.hidden)ac.resume()};
 const huelle=(t,d,v)=>{const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.setValueAtTime(v,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);g.connect(aus);return g};
 // Ton: Frequenz, Dauer, Start in s, Zielfrequenz, Wellenform, Lautstärke
@@ -174,13 +176,14 @@ const takt=()=>{if(!ac||!an||ac.state!=='running')return;if(naechst<ac.currentTi
   if(schritt%2)ger(6500,.04,at,6500,.2);if(schritt===63)pling(at);
   schritt=(schritt+1)%64;naechst+=d}};
 setInterval(takt,60);
-const musik=x=>{an=x;naechst=0;$('musik').textContent=x?'Musik aus':'Musik an';$('musik').setAttribute('aria-pressed',x)};
+const musik=x=>{an=x;naechst=0;$('musik').textContent=x?'Musik aus':'Musik an';$('musik').setAttribute('aria-pressed',x);
+ if(x)setTimeout(()=>{if(an&&ac.state!=='running'){an=false;$('musik').textContent='Ton blockiert, nochmal!';$('musik').setAttribute('aria-pressed',false)}},1200)};
 let begonnen=false;
-for(const e of['pointerdown','keydown'])addEventListener(e,wach,true);
+for(const e of['pointerdown','touchend','keydown'])addEventListener(e,wach,true);
 addEventListener('click',e=>{wach();if(!begonnen&&!e.target.closest('#musik,#stopp')){begonnen=true;musik(true)}},true);
 $('musik').addEventListener('click',()=>{begonnen=true;musik(!an)});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
-$('stopp').addEventListener('click',()=>{const r=root.classList.contains('ruhe'),t=ac.currentTime;if(r)K.bremse();aus.gain.cancelScheduledValues(t);aus.gain.setValueAtTime(aus.gain.value,t);aus.gain.linearRampToValueAtTime(r?0:.5,t+(r?.5:.1))});
+$('stopp').addEventListener('click',()=>{const r=root.classList.contains('ruhe'),t=ac.currentTime;if(r)K.bremse();aus.gain.cancelScheduledValues(t);aus.gain.setValueAtTime(aus.gain.value,t);aus.gain.linearRampToValueAtTime(r?0:.8,t+(r?.5:.1))});
 // Klicks: jeder Baustein hat seinen eigenen Klang
 const nr=e=>[...e.parentNode.children].indexOf(e);
 addEventListener('click',e=>{const z=q=>e.target.closest?.(q);let x;
