@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günthers Toaster-Welt</title>
+<meta name="claude:search" content="Absichtlich hässliche Spaß-Website im Stil einer privaten Homepage der späten 90er über Toaster. Mit Laufschrift, Besucherzähler, Gästebuch, flüchtendem Button, Telefonnummer per Schieberegler und einem Knopf, der alles noch schlimmer macht. Neonfarben, Comic Sans, Parodie auf schlechtes Webdesign.">
+<style>
+:root{color-scheme:light;cursor:crosshair}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;color:#00f;font:17px/1.35 "Comic Sans MS","Comic Sans","Chalkboard SE","Comic Neue",cursive;
+ background:
+  radial-gradient(circle at 25% 25%,#f0f 0 12px,transparent 13px),
+  radial-gradient(circle at 75% 75%,#0ff 0 16px,transparent 17px),
+  repeating-linear-gradient(45deg,#ff0 0 20px,#9f0 20px 40px);
+ background-size:70px 70px,90px 90px,auto}
+h1,h2,p{margin:0 0 12px}
+a{color:#f00;text-decoration:underline wavy #0c0}
+button,input{font:inherit;font-size:17px;min-height:44px}
+button{border:7px outset #f90;background:linear-gradient(#f0f,#0f0);color:#000;font-weight:900;padding:6px 14px;cursor:wait}
+:focus-visible{outline:6px dashed #000}
+.lauf{overflow:hidden;white-space:nowrap;background:#f00;color:#ff0;font:900 24px Impact,sans-serif;padding:8px 0;border-block:6px ridge #0f0}
+.lauf span{display:inline-block;padding-left:100%;animation:lauf 24s linear infinite}
+.lauf.r{background:#00f;color:#0f0;font-family:"Courier New",monospace}.lauf.r span{animation-direction:reverse;animation-duration:31s}
+@keyframes lauf{to{transform:translateX(-100%)}}
+header{text-align:center;padding:24px 16px;position:relative}
+h1{font:900 clamp(38px,10vw,104px)/.95 "Papyrus","Comic Sans MS",fantasy;transform:rotate(-3deg) skewX(-9deg);
+ color:#f0f;-webkit-text-stroke:2px #000;text-shadow:3px 3px #0f0,6px 6px #f00,9px 9px #00f,12px 12px #ff0,15px 15px 0 #840}
+header p{display:inline-block;background:#fff;border:9px double #f00;padding:8px;transform:rotate(2deg);font-size:20px}
+.toaster{display:block;width:min(420px,90%);margin:26px auto 12px;animation:wackel 1.6s ease-in-out infinite}
+@keyframes wackel{50%{transform:rotate(7deg) scale(1.06)}}
+.toast{animation:hopp 2.4s ease-in infinite}
+@keyframes hopp{0%,55%,100%{transform:none}75%{transform:translateY(-62px)}}
+.blink{animation:blink 1.6s steps(1) infinite}@keyframes blink{60%{opacity:.15}}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#840;border:10px groove #f9c;padding:8px;gap:3px}
+nav a{padding:12px;background:#0ff;border:5px outset #fff}
+nav a:nth-child(2){transform:rotate(5deg);background:#f90;font:700 22px "Times New Roman",serif}
+nav a:nth-child(3){transform:translateY(11px);background:#000;color:#f0f;font-family:Impact,sans-serif}
+nav a:nth-child(4){transform:rotate(-7deg);background:#fcc;font:italic 15px Georgia,serif}
+nav a:nth-child(5){background:#9f0;font:900 26px "Courier New",monospace}
+main{display:grid;grid-template-columns:5fr 3fr;gap:9px;padding:22px 16px;max-width:1200px;align-items:start}
+section{padding:16px;border:14px ridge #f0f;background:#ff0}
+section h2{font:900 30px/1 Impact,sans-serif;color:#f00;text-shadow:2px 2px #0ff}
+#ich{background:#0f0;color:#909;text-align:center;transform:rotate(-1deg)}
+#top{background:#f9c;border:16px dotted #00f;color:#600;transform:rotate(1.5deg)}
+#tel{background:repeating-linear-gradient(90deg,#fff 0 14px,#fe8 14px 28px);border:12px inset #0c0;color:#000}
+#gast{background:#0ff;border:18px groove #f60;color:#000;font-family:"Times New Roman",serif}
+#hilfe{grid-column:1/-1;background:linear-gradient(90deg,#f00,#f90,#ff0,#0f0,#0ff,#f0f);color:#000;text-align:center;border-style:outset}
+table{width:100%;border:8px outset #999;background:#fff;color:#000}td,th{border:4px inset #c0c;padding:6px}th{background:#0f0}
+output{display:block;font:900 clamp(22px,6vw,36px) "Courier New",monospace;background:#000;color:#0f0;padding:8px;text-align:center;letter-spacing:2px}
+#regler{display:flex;flex-direction:column}#regler input{width:100%;accent-color:#f0f}
+.zahl{display:inline-flex;border:6px inset #999;background:#000}.zahl b{font:900 32px "Courier New",monospace;color:#f00;padding:2px 7px;border-right:2px solid #555}
+form{display:flex;flex-direction:column;gap:6px}form input{width:100%;background:#f9c;border:6px inset #0a0;color:#00f}
+#eintraege{padding:0;list-style:none}#eintraege li{border:5px dashed #f00;background:#ffc;padding:8px;margin-top:8px;overflow-wrap:anywhere}#eintraege li:nth-child(even){transform:rotate(-2deg);background:#cfc}
+.fluchtfeld{position:relative;height:170px;border:8px dotted #000;background:#fff;margin-bottom:12px;overflow:hidden}
+#flucht{position:absolute;left:25%;top:50px;transition:left .15s,top .15s}
+footer{background:#808000;color:#fff;text-align:center;padding:24px 16px 110px;border-top:20px ridge #f0f}
+footer .k{display:inline-block;margin:5px;padding:8px;border:5px outset #ccc;background:#009;font:700 14px Verdana,sans-serif}
+#cookie{position:fixed;z-index:5;left:4%;bottom:72px;width:min(380px,86%);background:#fff;color:#000;border:12px ridge #0f0;padding:12px;box-shadow:14px 14px 0 #f00;transform:rotate(-2deg)}
+#stopp{position:fixed;z-index:9;right:10px;bottom:10px;background:#fff;color:#000;border:3px solid #000;font:700 16px Arial,sans-serif;cursor:pointer}
+.krume{position:fixed;z-index:8;pointer-events:none;width:13px;height:10px;background:#b5651d;border:2px solid #5a2d0c;border-radius:40% 60% 50% 30%;transition:transform .9s ease-in,opacity .9s}
+/* Verschlimmerungs-Stufen */
+.s1 section:nth-child(odd){transform:rotate(4deg)}.s1 p{text-align:right}
+.s2 main{filter:hue-rotate(95deg) saturate(2)}.s2 h2{transform:scaleX(-1)}
+.s3 section{font-family:Papyrus,"Brush Script MT",fantasy;border-radius:90px 0 70px 10px;padding:34px}
+.s4 main,.s4 header{transform:rotate(-3deg)}.s4 td{transform:rotate(9deg)}
+.s5 header,.s5 main{transform:rotate(180deg)}
+.ruhe *,.ruhe{animation:none!important;transition:none!important}.ruhe .lauf span{padding-left:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lauf span{padding-left:8px}}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr)}section{border-width:9px!important}}
+</style>
+</head>
+<body>
+<div class="lauf"><span>+++ HERZLICH WILLKOMMEN auf meiner Hohmpäitsch!!! +++ JETZT NEU: Toaster Nr. 48 ist da +++ Optimiert für Netscape 4 bei 800x600 +++ Bitte nicht ausdrucken, Tinte ist teuer +++</span></div>
+<header>
+<h1>Günthers Toaster-Welt</h1>
+<svg class="toaster" viewBox="0 0 420 300" role="img" aria-label="Hässlich gezeichneter Toaster mit Gesicht und hüpfendem Toast">
+<g class="toast"><path d="M120 150V80q-22-40 30-42h110q52 4 30 42v70z" fill="#d98b3a" stroke="#5a2d0c" stroke-width="12"/><circle cx="170" cy="85" r="9"/><circle cx="240" cy="78" r="15"/><path d="M165 115q45 30 80-6" fill="none" stroke="#000" stroke-width="7"/></g>
+<path d="M50 135q150-32 310 0l14 130H36z" fill="#b0b" stroke="#0f0" stroke-width="10"/><path d="M95 140h220" stroke="#000" stroke-width="16"/>
+<circle cx="140" cy="190" r="30" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="265" cy="185" r="19" fill="#fff" stroke="#000" stroke-width="5"/><circle cx="152" cy="198" r="10"/><circle cx="258" cy="180" r="8"/>
+<path d="M120 236q90 42 180-8l-12 24q-80 30-150 4z" fill="#f00" stroke="#000" stroke-width="5"/><path d="M170 244v16M205 247v16M240 243v15" stroke="#fff" stroke-width="13"/>
+<rect x="372" y="165" width="38" height="20" fill="#ff0" stroke="#f00" stroke-width="5"/><path d="M60 270v22M340 270v22" stroke="#000" stroke-width="22"/></svg>
+<p><b class="blink">ACHTUNG!</b> Diese Seite ist seit 1998 im Aufbau!!!</p>
+</header>
+<nav aria-label="Navigation"><a href="#ich">Über Mich</a><a href="#top">TOP 5</a><a href="#tel">kontakt</a><a href="#gast">Gästebuch</a><a href="#hilfe">HILFE</a></nav>
+<div class="lauf r"><span>Wer das liest, hat Zeit *** Wer das nicht liest, auch *** Toast fällt immer auf die Butterseite *** Grüße an Mutti ***</span></div>
+<main>
+<section id="ich"><h2>~*~ Über Mich ~*~</h2>
+<p>Hallo, ich bin der Günther und ich sammle TOASTER. Angefangen hat alles mit einem Toaster. Dann kam ein zweiter. <u>Der Rest ist Geschichte.</u></p>
+<p>Meine Frau sagt, es reicht. Sie wohnt jetzt bei ihrer Schwester. <b>Dadurch ist Platz für 12 weitere Toaster!!!</b></p>
+<p>Sie sind Besucher Nr.</p><div class="zahl" id="zahl"></div><p><small>(Zähler klemmt manchmal)</small></p></section>
+<section id="top"><h2>Meine TOP 5</h2>
+<table><tr><th>Platz</th><th>Toaster</th><th>Krümel</th></tr><tr><td>1</td><td>Der Silberne</td><td>viele</td></tr><tr><td>2</td><td>Der andere Silberne</td><td>sehr viele</td></tr><tr><td>4</td><td>Röstfürst 3000</td><td>brennt</td></tr><tr><td>3</td><td>Brigitte</td><td>privat</td></tr><tr><td>5</td><td>Ist ein Föhn</td><td>keine</td></tr></table></section>
+<section id="tel"><h2>Ruf! Mich! An!</h2><p>Bitte Ihre Telefonnummer bequem per Regler einstellen. Pro Ziffer ein Regler. Die Regler beeinflussen sich leider gegenseitig.</p><output id="nr"></output><div id="regler"></div></section>
+<section id="gast"><h2>Gästebuch</h2>
+<form id="gform"><label for="gtext">Ihr Eintrag (nur Positives):</label><input id="gtext" maxlength="140" autocomplete="off" placeholder="Tolle Seite Günther!!!"><button>EINTRAGEN!!1!</button></form>
+<ul id="eintraege"></ul></section>
+<section id="hilfe"><h2>Die Seite gefällt Ihnen nicht?</h2>
+<div class="fluchtfeld"><button id="flucht">Hier beschweren</button></div>
+<p><button id="schlimm">Seite schöner machen</button></p><p id="stufe" role="status">Schönheit: 100 %</p></section>
+</main>
+<footer><p>© 1998–2003 Günther. Alle Toaster vorbehalten. Günther ist frei erfunden, der Geschmack leider auch.</p>
+<span class="k">Best viewed with EYES CLOSED</span><span class="k">100 % ohne Konzept</span><span class="k">Mitglied im Webring der Toasterfreunde (1 Mitglied)</span></footer>
+<aside id="cookie" aria-label="Keks-Hinweis"><b id="ctext">Diese Seite verwendet KRÜMEL.</b><p>Sind Sie damit einverstanden?</p><button id="cja">Ja</button> <button id="cnein">Auch ja</button></aside>
+<button id="stopp" aria-pressed="false">Augen-Notaus</button>
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement;
+const still=()=>root.classList.contains('ruhe')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Zähler
+let n=133742;const zeig=()=>$('zahl').innerHTML=[...String(n).padStart(8,'0')].map(z=>`<b>${z}</b>`).join('');
+zeig();setInterval(()=>{if(!still()){n+=Math.random()<.2?-400:7;zeig()}},2500);
+// Telefon
+$('regler').innerHTML=[0,5,5,5,0,1,9,8].map((v,i)=>`<input type="range" id="z${i}" min="0" max="9" value="${v}" aria-label="Ziffer ${i+1}">`).join('');
+const rs=[...$('regler').children],nummer=()=>$('nr').textContent=rs.map(r=>r.value).join('');nummer();
+rs.forEach((r,i)=>r.addEventListener('input',()=>{const x=rs[(i+3)%rs.length];x.value=(+x.value+1)%10;nummer()}));
+// Gästebuch
+let buch=['Schöne Seite. Mein Monitor ist jetzt kaputt. — Horst','Günther, komm bitte ans Telefon. — Deine Schwägerin','ERSTER!!! — Günther'];
+const male=()=>$('eintraege').replaceChildren(...buch.map(t=>{const l=document.createElement('li');l.textContent=t;return l}));male();
+$('gform').addEventListener('submit',e=>{e.preventDefault();const t=$('gtext').value.trim();if(!t)return;buch.unshift(t+' (von Günther geprüft und für gut befunden)');$('gtext').value='';male()});
+// Flüchtender Button
+let mal=0;const antwort=['Daneben!','Fast!','Hihi','Zu langsam','Mittagspause','Na gut, hier'];
+const weg=()=>{if(mal>11)return;const b=$('flucht'),f=b.parentNode;mal++;b.textContent=antwort[Math.min(5,mal>>1)];b.style.left=Math.random()*Math.max(0,f.clientWidth-b.offsetWidth)+'px';b.style.top=Math.random()*Math.max(0,f.clientHeight-b.offsetHeight)+'px'};
+$('flucht').addEventListener('pointerenter',weg);
+$('flucht').addEventListener('click',()=>{$('flucht').textContent='Beschwerde getoastet.';mal=99});
+// Verschlimmern
+let s=0;const st=['Schönheit: 100 %','Schönheit: 140 %. Schon besser!','Schönheit: 300 %. Frische Farben!','Schönheit: 900 %. Edle Schrift!','Schönheit: 4000 %. Mehr Schwung!','Schönheit: MAXIMAL. Bitte Monitor umdrehen.'];
+$('schlimm').addEventListener('click',()=>{s=(s+1)%6;for(let i=1;i<6;i++)document.body.classList.toggle('s'+i,i<=s);$('stufe').textContent=st[s];$('schlimm').textContent=s===5?'Hilfe, zurück!':'Noch schöner machen';$('schlimm').scrollIntoView({block:'center'})});
+// Krümel-Banner
+let c=0;const ct=['Wirklich sicher? Es sind VIELE Krümel.','Auch Krümel von Drittanbietern?','Letzte Frage: Butter?'];
+const keks=()=>{if(c<ct.length){$('ctext').textContent=ct[c++];$('cookie').style.left=c%2?'auto':'4%';$('cookie').style.right=c%2?'6%':'auto'}else $('cookie').remove()};
+$('cja').addEventListener('click',keks);$('cnein').addEventListener('click',keks);
+// Krümelspur
+let zuletzt=0;addEventListener('pointermove',e=>{const t=performance.now();if(t-zuletzt<60||still())return;zuletzt=t;const k=document.createElement('i');k.className='krume';k.style.left=e.clientX+8+'px';k.style.top=e.clientY+10+'px';document.body.append(k);requestAnimationFrame(()=>requestAnimationFrame(()=>{k.style.transform='translateY(110px) rotate(200deg)';k.style.opacity=0}));setTimeout(()=>k.remove(),950)});
+// Notaus
+$('stopp').addEventListener('click',()=>{const r=root.classList.toggle('ruhe');$('stopp').setAttribute('aria-pressed',r);$('stopp').textContent=r?'Wieder wackeln':'Augen-Notaus'});
+// Stand über neue Versionen retten
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({buch,text:$('gtext').value,tel:rs.map(r=>r.value)}));
+hot?.ready?.(d=>{if(d?.buch){buch=d.buch;male();$('gtext').value=d.text||'';d.tel?.forEach((v,i)=>rs[i].value=v);nummer()}});
+}
+</script>
+</body>
+</html>
